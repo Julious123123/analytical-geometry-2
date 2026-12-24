@@ -21,8 +21,6 @@ Mesh createCubeMesh(double size) {
         mesh.vertices[vertexIndex].position.z = coordinates[vertexIndex][2];
     }
 
-    // Обход против часовой стрелки при взгляде снаружи: векторное произведение
-    // рёбер даёт внешнюю нормаль, нужную отсечению невидимых граней.
     int indices[12][3] = {
         {0, 3, 2}, {0, 2, 1},
         {4, 5, 6}, {4, 6, 7},
