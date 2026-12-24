@@ -142,8 +142,6 @@ void renderAnimation(const RenderConfig &config, const Mesh &mesh) {
         if (frame % REPORT_EVERY_FRAMES == 0) std::cout << "Кадр " << frame << " готов\n";
     }
 
-    std::cout << "Кадров: " << FRAME_COUNT
-              << ", треугольников: " << mesh.triangleCount
-              << ", среднее время: " << totalMilliseconds / FRAME_COUNT << " мс\n";
+    std::cout << "Кадров: " << FRAME_COUNT << ", треугольников: " << mesh.triangleCount << ", среднее время: " << totalMilliseconds / FRAME_COUNT << " мс\n";
     destroyFramebuffer(fd);
 }
