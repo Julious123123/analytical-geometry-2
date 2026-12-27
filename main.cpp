@@ -8,8 +8,8 @@
 int main() {
     int level = 0;
     double size = 0;
-    std::cout << "1 - каркас \n2 - непрозрачный \n";
-    if (!(std::cin >> level) || level < LEVEL_ONE || level > LEVEL_TWO) {
+    std::cout << "1 - каркас \n2 - непрозрачный \n3 - освещение \n";
+    if (!(std::cin >> level) || level < LEVEL_ONE || level > LEVEL_THREE) {
         std::cout << "Некорректный уровень\n";
         return 1;
     }
@@ -32,6 +32,18 @@ int main() {
         return 1;
     }
 
+    Vector3 light = DEFAULT_LIGHT_POSITION;
+    if (level == LEVEL_THREE) {
+        std::cout << "Свет (X Y Z) [-" << LIGHT_COORD_LIMIT << ", " << LIGHT_COORD_LIMIT << "]: ";
+        if (!(std::cin >> light.x >> light.y >> light.z) ||
+            std::fabs(light.x) > LIGHT_COORD_LIMIT ||
+            std::fabs(light.y) > LIGHT_COORD_LIMIT ||
+            std::fabs(light.z) > LIGHT_COORD_LIMIT) {
+            std::cout << "Некорректный свет\n";
+            return 1;
+        }
+    }
+
     RenderConfig config;
     config.width = IMAGE_WIDTH;
     config.height = IMAGE_HEIGHT;
@@ -41,6 +53,13 @@ int main() {
     config.cameraPosition = camera;
     config.cameraTarget = CAMERA_TARGET;
     config.cameraUp = WORLD_UP;
+    config.lightPosition = light;
+    config.lightAmbient = LIGHT_AMBIENT;
+    config.lightDiffuse = LIGHT_DIFFUSE;
+    config.lightSpecular = LIGHT_SPECULAR;
+    config.materialDiffuse = MATERIAL_DIFFUSE;
+    config.materialSpecular = MATERIAL_SPECULAR;
+    config.shininess = MATERIAL_SHININESS;
     config.wireColor = WIRE_COLOR;
     config.faceColor = SOLID_FACE_COLOR;
 
@@ -53,7 +72,13 @@ int main() {
         config.faceColor = SOLID_FACE_COLOR;
     }
 
+    if (level == LEVEL_THREE) {
+        config.level = LEVEL_THREE;
+        config.faceColor = MATERIAL_DIFFUSE;
+    }
+
     Mesh mesh = createCubeMesh(size);
+    computeVertexNormals(mesh);
     renderAnimation(config, mesh);
     destroyMesh(mesh);
 

@@ -8,6 +8,7 @@ const double MAX_SIZE = 6.0;
 
 struct Vertex {
     Vector3 position;
+    Vector3 normal;
 };
 
 struct Triangle {
@@ -22,6 +23,7 @@ struct Mesh {
 };
 
 Mesh createCubeMesh(double size);
+void computeVertexNormals(Mesh &mesh);
 void destroyMesh(Mesh &mesh);
 
 #endif
